@@ -1,0 +1,11 @@
+# The dashboard framework
+streamlit>=1.36
+
+# Model training and scores
+scikit-learn>=1.3
+
+# Tables of data
+pandas>=2.0
+
+# Saves and loads the trained model
+joblib>=1.3

@@ -1,0 +1,23 @@
+{
+    "model": "HistGradientBoostingRegressor",
+    "train_hours": 13903,
+    "test_hours": 3476,
+    "rmse": 62.37,
+    "mae": 40.11,
+    "wape": 0.1613,
+    "bias": -0.0413,
+    "ranges": {
+        "temp": [
+            0.8200000000000001,
+            41.0
+        ],
+        "humidity": [
+            0.0,
+            1.0
+        ],
+        "windspeed": [
+            0.0,
+            56.996900000000004
+        ]
+    }
+}
