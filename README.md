@@ -24,6 +24,7 @@ hourly bike-rental demand, so a planner can see the demand curve for any day and
 | Pages | 1 | **3 pages** using Streamlit's `pages/` folder: Dashboard, Batch Forecast, Model Performance |
 | Trust / transparency | None | **Model Performance page**: WAPE, RMSE, MAE, bias (with hover help), a bias warning, an actual-vs-forecast chart with a days slider, and the 10 biggest misses |
 | Consistency | n/a | Shared `src/model_utils.py` used by **both** training and every page, so inputs are prepared exactly as in training (same columns, same order) |
+| Testing | None | **11 automated tests** (unit + Streamlit `AppTest` page tests) run locally and by **GitHub Actions** on every push |
 
 ### Dataset and model
 
@@ -112,6 +113,23 @@ Your browser opens **http://localhost:8501**. Stop the app with **Ctrl + C** in 
   a bar chart, and a download button. Upload a file with a column removed, and a red message names the missing column.
 - **Model Performance:** WAPE 16.1%, RMSE 62.4, MAE 40.1, bias −4.1% with a warning, an actual-vs-forecast chart,
   and the 10 biggest misses.
+
+## Tests
+
+11 automated tests (pytest), also run automatically by GitHub Actions on every push (`.github/workflows/tests.yml`):
+
+| File | What it checks |
+|---|---|
+| `tests/test_model_utils.py` (6 tests) | Data shape; a single dashboard row gets all training columns in the right order; scores on known numbers; forecasts never negative; missing-column check; saved model meets the quality bar (WAPE ≤ 25%) |
+| `tests/test_dashboard.py` (5 tests) | Uses Streamlit's **AppTest** to run each page without a browser: the dashboard shows its metrics; choosing Saturday switches to "weekend / holiday"; clicking **Save this scenario** stores a row in session state; the Batch page waits for an upload; the Performance page shows all 4 scores |
+
+Run them:
+```
+python -m pytest -v
+```
+**Success looks like:** `11 passed`.
+
+![Tests passed](assets/tests_passed.png)
 
 ## Screenshots
 

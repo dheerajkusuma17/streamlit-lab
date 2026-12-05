@@ -1,11 +1,8 @@
 import pandas as pd
 import streamlit as st
 
-from src.model_utils import TARGET, load_raw, predict_demand
+from src.model_utils import INPUT_COLUMNS, TARGET, find_missing_columns, load_raw, predict_demand
 from src.ui_helpers import require_model
-
-REQUIRED_COLUMNS = ["season", "year", "month", "hour", "holiday", "weekday", "workingday",
-                    "weather", "temp", "feel_temp", "humidity", "windspeed"]
 
 st.set_page_config(page_title="Batch Forecast", page_icon="📄", layout="wide")
 bundle, metrics = require_model()
@@ -28,7 +25,7 @@ if uploaded is None:
 
 # 1. Read and check the file before forecasting (a friendly error instead of a crash)
 rows = pd.read_csv(uploaded)
-missing = [c for c in REQUIRED_COLUMNS if c not in rows.columns]
+missing = find_missing_columns(rows)   # shared, tested helper
 if missing:
     st.error(f"The file is missing these columns: {missing}. Download the template to see the format.")
     st.stop()
@@ -38,7 +35,7 @@ if rows.empty:
 
 # 2. Forecast every row at once
 with st.spinner(f"Forecasting {len(rows)} rows..."):
-    rows["forecast"] = predict_demand(bundle, rows[REQUIRED_COLUMNS]).round(0).astype(int)
+    rows["forecast"] = predict_demand(bundle, rows[INPUT_COLUMNS]).round(0).astype(int)
 
 # 3. Summary numbers, the full table, a chart, and a download button
 col1, col2, col3 = st.columns(3)

@@ -4,3 +4,6 @@ __pycache__/
 
 # The trained model file (recreate it with: python train.py)
 model/*.joblib
+
+# pytest's temporary files
+.pytest_cache/

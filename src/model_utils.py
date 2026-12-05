@@ -12,6 +12,8 @@ METRICS_PATH = PROJECT_ROOT / "model" / "metrics.json"            # scores + inp
 TEST_FORECAST_PATH = PROJECT_ROOT / "model" / "test_forecast.csv" # actual vs forecast, for the chart page
 
 TARGET = "count"
+INPUT_COLUMNS = ["season", "year", "month", "hour", "holiday", "weekday", "workingday",
+                 "weather", "temp", "feel_temp", "humidity", "windspeed"]
 TEST_SHARE = 0.2
 
 def load_raw():
@@ -47,3 +49,7 @@ def load_metrics():
 def predict_demand(bundle, raw_rows):
     X = make_features(raw_rows, bundle["feature_columns"])
     return np.clip(bundle["model"].predict(X), 0, None)
+
+
+def find_missing_columns(df):
+    return [c for c in INPUT_COLUMNS if c not in df.columns]
